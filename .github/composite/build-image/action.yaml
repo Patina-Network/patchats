@@ -50,4 +50,4 @@ runs:
     - name: Run script
       id: build-image
       shell: bash
-      run: bun run .github/scripts/src/build-image --environment "${{ inputs.ENVIRONMENT }}" --arch="${{ inputs.ARCH }}"
+      run: bun run .ci/scripts/src/build-image --environment "${{ inputs.ENVIRONMENT }}" --arch="${{ inputs.ARCH }}"
