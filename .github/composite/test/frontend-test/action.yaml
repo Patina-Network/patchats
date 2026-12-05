@@ -7,6 +7,7 @@ runs:
     - name: Setup CI
       uses: tahminator/pipeline/actions/setup@52eb2a0451daba94989db6a6fa232e689144aa50 # 1.0.96
       with:
+        GITHUB_SCRIPTS_DIR: ./.ci/scripts
         LINT_CI: true
 
     - name: Set up pnpm
@@ -23,4 +24,4 @@ runs:
 
     - name: Run script
       shell: bash
-      run: bun ./.github/scripts/src/test/run-frontend-tests.ts
+      run: bun ./.ci/scripts/src/test/run-frontend-tests.ts

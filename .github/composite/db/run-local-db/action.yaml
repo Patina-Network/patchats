@@ -7,6 +7,7 @@ runs:
     - name: Setup CI
       uses: tahminator/pipeline/actions/setup@52eb2a0451daba94989db6a6fa232e689144aa50 # 1.0.96
       with:
+        GITHUB_SCRIPTS_DIR: ./.ci/scripts
         LINT_CI: true
 
     - name: Set up OpenJDK 25
@@ -25,4 +26,4 @@ runs:
 
     - name: Run script
       shell: bash
-      run: bun ./.github/scripts/src/db/run-local-db/index.ts
+      run: bun ./.ci/scripts/src/db/run-local-db/index.ts
