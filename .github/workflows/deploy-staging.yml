@@ -20,7 +20,7 @@ permissions:
 jobs:
   backendPretest:
     name: Backend Pretests
-    runs-on: ubuntu-26.04
+    runs-on: ${{ vars.UBUNTU_RUNNER }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v6
@@ -30,7 +30,7 @@ jobs:
 
   frontendPretest:
     name: Frontend Pretests
-    runs-on: ubuntu-26.04
+    runs-on: ${{ vars.UBUNTU_RUNNER }}
     defaults:
       run:
         working-directory: js
@@ -43,7 +43,7 @@ jobs:
 
   backendTest:
     name: Backend Tests
-    runs-on: ubuntu-26.04
+    runs-on: ${{ vars.UBUNTU_RUNNER }}
     needs: backendPretest
 
     steps:
@@ -55,7 +55,7 @@ jobs:
 
   frontendTest:
     name: Frontend Tests
-    runs-on: ubuntu-26.04
+    runs-on: ${{ vars.UBUNTU_RUNNER }}
     needs: frontendPretest
 
     steps:
@@ -67,7 +67,7 @@ jobs:
 
   runLocalDb:
     name: Test Run Database Locally
-    runs-on: ubuntu-26.04
+    runs-on: ${{ vars.UBUNTU_RUNNER }}
     needs: backendTest
 
     steps:
@@ -102,7 +102,7 @@ jobs:
 
   runBackendInstance:
     name: Test Run Backend Instance
-    runs-on: ubuntu-26.04
+    runs-on: ${{ vars.UBUNTU_RUNNER }}
     needs: backendTest
 
     steps:
@@ -121,9 +121,9 @@ jobs:
       matrix:
         include:
           - arch: amd64
-            runner: ubuntu-26.04
+            runner: ${{ vars.UBUNTU_RUNNER }}
           - arch: arm64
-            runner: ubuntu-26.04-arm
+            runner: ${{ vars.UBUNTU_ARM_RUNNER }}
 
     steps:
       - name: Checkout repository
@@ -147,7 +147,7 @@ jobs:
 
   migrateDatabase:
     name: Migrate Staging Database
-    runs-on: ubuntu-26.04
+    runs-on: ${{ vars.UBUNTU_RUNNER }}
     needs: [buildImage]
 
     steps:
@@ -174,7 +174,7 @@ jobs:
 
   updateK8sTag:
     name: Change Tag in K8s
-    runs-on: ubuntu-26.04
+    runs-on: ${{ vars.UBUNTU_RUNNER }}
     needs: [migrateDatabase]
 
     steps:
